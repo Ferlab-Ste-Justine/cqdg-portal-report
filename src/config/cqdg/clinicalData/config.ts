@@ -1,5 +1,6 @@
 import { QueryConfig, ReportConfig, SheetConfig } from '../../../reports/types';
 import getAgeCategory from '../../../reports/utils/getAgeCategory';
+import joinMultiValues from '../../../reports/utils/joinMultiValues';
 
 const participants: SheetConfig = {
     sheetName: 'Participants',
@@ -40,9 +41,12 @@ const participants: SheetConfig = {
         { field: 'gender.display', header: 'Gender' },
         { field: 'gender.another_category', header: 'Gender Another Category' },
         { field: 'gender.collect_method.display', header: 'Gender Collect Method' },
-        { field: 'race.display', header: 'Race' },
-        { field: 'race.another_category', header: 'Race Another Category' },
+        { field: 'race.display', header: 'Race', transform: joinMultiValues },
+        { field: 'race.another_category', header: 'Race Another Category', transform: joinMultiValues },
         { field: 'race.collect_method.display', header: 'Race Collect Method' },
+        { field: 'ethnicity.display', header: 'Ethnicity', transform: joinMultiValues },
+        { field: 'ethnicity.another_category', header: 'Ethnicity Another Category', transform: joinMultiValues },
+        { field: 'ethnicity.collect_method.display', header: 'Ethnicity Collect Method' },
         { field: 'vital_status', header: 'Vital Status' },
         { field: 'is_affected', header: 'Affected Status' },
         {
