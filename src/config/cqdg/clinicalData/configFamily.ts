@@ -103,7 +103,7 @@ const phenotypes: SheetConfig = {
             field: 'phenotypes_tagged.is_observed',
             header: 'Interpretation',
             transform: (observed: boolean | null) => {
-                if (!observed) return;
+                if (observed === null || observed === undefined) return;
                 return observed ? 'Observed' : 'Not Observed';
             },
         },
