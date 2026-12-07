@@ -65,7 +65,26 @@ const addHeaderCellByType = ws => (columnConfig, columnIndex) => {
     ws.cell(1, columnIndex + 1).string(columnConfig.header || EMPTY_HEADER);
 };
 
-const emptyCell = (val, cell) => cell.string(String());
+export const EMPTY_VALUE = '--';
+
+/**
+ * A value is considered empty when it is null, undefined, a blank string,
+ * or an array whose elements are all empty.
+ */
+export const isEmptyValue = (value: unknown): boolean => {
+    if (value === null || value === undefined) {
+        return true;
+    }
+    if (typeof value === 'string') {
+        return value.trim() === '';
+    }
+    if (Array.isArray(value)) {
+        return value.every(isEmptyValue);
+    }
+    return false;
+};
+
+const emptyCell = (val, cell) => cell.string(EMPTY_VALUE);
 const setCellValueByType = {
     string: (val, cell) => cell.string(String(val)),
     boolean: (val, cell) => cell.bool(val),
@@ -81,7 +100,7 @@ const addCellByType = (ws, rowIndex, resultRow) =>
         const rawValue = findValueInField(resultRow, columnConfig.field);
         const value = columnConfig.transform(rawValue, resultRow);
         const cell = ws.cell(rowIndex, columnIndex + 1);
-        const setter = value === null ? emptyCell : setCellValueByType[typeof value] || emptyCell;
+        const setter = isEmptyValue(value) ? emptyCell : setCellValueByType[typeof value] || emptyCell;
         setter(value, cell);
     };
 
